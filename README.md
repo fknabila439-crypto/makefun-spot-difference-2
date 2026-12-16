@@ -32,3 +32,13 @@ MIT licensed.
 v3 adds the ECHO GHOST (the last find keeps rippling on both twins) and a
 TIDE FORECAST GAUGE on the meter: FIND → ROW n and WRONG +32s → ROW n+2
 arrows print where the water goes on your next two moves before you click.
+The mid-course proof pass makes every number thumbnail-readable: the
+forecast total and flood price are set large, gauge callouts sit in the
+gaps beside the meter (FIND +610 ↓ ROW 3 / WRONG +32s ↑ ROW 5), the last
+find carries a big +pts · ROW a→b result label, all picture labels are
+laid out clamped and de-collided so nothing is clipped or overlapped,
+tool cards and the harbor log fit instead of truncating, the atlas codex
+names every recovered relic and the medal shelf names earned and next
+medals with conditions, and the result screen prints the full score
+ledger (find points, relic clues, tools spent, clear bonus), the medal
+rule, medals total and the next harbor.

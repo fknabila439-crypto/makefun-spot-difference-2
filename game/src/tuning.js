@@ -31,12 +31,48 @@ export const RELIC_NAMES = [
   'ruby ring', 'driftwood idol', 'tin whistle', 'emerald bottle', 'bone hook',
   'platinum chain', 'moonstone', 'captain log',
 ];
+// Short codex names, printed under each recovered relic in the atlas.
+export const RELIC_SHORT = [
+  'anchor', 'compass', 'bell', 'key', 'gear', 'conch', 'oyster', 'doubloon',
+  'lodestone', 'trident', 'amphora', 'chart', 'astrolabe', 'crown', 'float',
+  'tooth', 'lantern', 'flag', 'die', 'sextant', 'coin', 'turtle', 'knife',
+  'bead', 'cannonball', 'sail scrap', 'opal', 'grapnel', 'ring', 'idol',
+  'whistle', 'bottle', 'hook', 'chain', 'moonstone', 'log',
+];
 export const MEDAL_TOTAL = 24;
+// Every medal named with its condition; the atlas shelf prints the two
+// most recent and the next two so the meta ladder is readable proof.
+export const MEDALS = [
+  { name: 'First Drain', cond: 'clear 1 harbor' },
+  { name: 'Twin Eyes', cond: 'find 25 differences' },
+  { name: 'Low Water', cond: 'drain a harbor to row 0' },
+  { name: 'Relic Hunter', cond: 'recover 6 relics' },
+  { name: 'Steady Hand', cond: 'clear at 90% accuracy' },
+  { name: 'Flawless', cond: 'clear with 0 wrong taps' },
+  { name: 'Coast Walker', cond: 'clear the Amber Coast' },
+  { name: 'Streak x5', cond: '5 finds in a row' },
+  { name: 'Sonar Ace', cond: 'use Sonar Ping 10 times' },
+  { name: 'Chart 25%', cond: 'drain 15 harbors' },
+  { name: 'Night Owl', cond: 'clear a night harbor' },
+  { name: 'Deep Diver', cond: 'recover 18 relics' },
+  { name: 'Gold Rush', cond: 'earn 5 gold medals' },
+  { name: 'Stormproof', cond: 'clear a storm harbor' },
+  { name: 'Chart 50%', cond: 'drain 30 harbors' },
+  { name: 'Relic Master', cond: 'recover 30 relics' },
+  { name: 'Speed Tide', cond: 'clear in under 1:30' },
+  { name: 'Chart 75%', cond: 'drain 45 harbors' },
+  { name: 'No Hints', cond: 'clear without a hint' },
+  { name: 'Tool Saver', cond: 'clear using no tools' },
+  { name: 'Surge Rider', cond: 'survive 10 surges' },
+  { name: 'Full Atlas', cond: 'drain all 60 harbors' },
+  { name: 'Every Relic', cond: 'recover all 36 relics' },
+  { name: 'Legend of LOWTIDE', cond: 'gold on all 60 harbors' },
+];
 
 // Twelve tide tools. Points buy information, never the answer itself:
 // each tool shows its price, hotkey and effect on its hotbar card.
 export const TOOLS = [
-  { id: 'lens',    name: 'Lens',        key: '1', price: 40,  blurb: 'zoom ring x2, 8s' },
+  { id: 'lens',    name: 'Lens',        key: '1', price: 40,  blurb: 'zoom ring x2 · 8s' },
   { id: 'sonar',   name: 'Sonar Ping',  key: '2', price: 90,  blurb: 'ping 1 quadrant' },
   { id: 'pump',    name: 'Drain Pump',  key: '3', price: 160, blurb: 'drain 1 row now' },
   { id: 'freeze',  name: 'Freeze Tide', key: '4', price: 120, blurb: 'wrong free 15s' },
@@ -44,10 +80,10 @@ export const TOOLS = [
   { id: 'echo',    name: 'Echo',        key: '6', price: 110, blurb: 'replay last ripple' },
   { id: 'gull',    name: 'Gull Scout',  key: '7', price: 140, blurb: 'gull circles a diff' },
   { id: 'anchor',  name: 'Anchor Mark', key: '8', price: 30,  blurb: 'pin suspect spot' },
-  { id: 'sieve',   name: 'Silt Sieve',  key: '9', price: 80,  blurb: 'sift silt, +2 clues' },
+  { id: 'sieve',   name: 'Silt Sieve',  key: '9', price: 80,  blurb: 'sift silt · +2 clues' },
   { id: 'bell',    name: 'Harbor Bell', key: '0', price: 100, blurb: 'ring near a diff' },
   { id: 'chart',   name: 'Old Chart',   key: 'Q', price: 70,  blurb: 'relic row hints' },
-  { id: 'moon',    name: 'Moon Pull',   key: 'W', price: 200, blurb: 'drain 2 rows, +10s' },
+  { id: 'moon',    name: 'Moon Pull',   key: 'W', price: 200, blurb: 'drain 2 rows · +10s' },
 ];
 
 // One saturated palette per coast; night harbors share the last one.

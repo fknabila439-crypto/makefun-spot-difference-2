@@ -23,17 +23,34 @@ export function write(ctx, s, x, y, size, colour, align = 'left', weight = 800) 
   ctx.fillText(s, x, y);
 }
 
+// Write text that shrinks to fit its box instead of truncating with an
+// ellipsis — no label in the game is ever cut off mid-word.
+export function writeFit(ctx, s, x, y, size, colour, align = 'left', weight = 800, maxW = Infinity) {
+  let sz = size;
+  ctx.font = `${weight} ${sz}px "Trebuchet MS", Verdana, sans-serif`;
+  while (ctx.measureText(s).width > maxW && sz > 9) {
+    sz -= 0.5;
+    ctx.font = `${weight} ${sz}px "Trebuchet MS", Verdana, sans-serif`;
+  }
+  write(ctx, s, x, y, sz, colour, align, weight);
+  return sz;
+}
+
 // A pill-shaped floating label, big enough to read at thumbnail size.
-export function pill(ctx, s, x, y, bg, fg = '#10222e') {
-  ctx.font = '800 15.5px "Trebuchet MS", Verdana, sans-serif';
-  const w = ctx.measureText(s).width + 20;
+export function pillSize(ctx, s, size = 15.5) {
+  ctx.font = `800 ${size}px "Trebuchet MS", Verdana, sans-serif`;
+  return { w: ctx.measureText(s).width + 20, h: size + 11 };
+}
+export function pill(ctx, s, x, y, bg, fg = '#10222e', size = 15.5) {
+  const { w, h } = pillSize(ctx, s, size);
   ctx.fillStyle = bg;
-  rounded(ctx, x - w / 2, y - 13, w, 26, 7);
+  rounded(ctx, x - w / 2, y - h / 2, w, h, Math.min(8, h / 2 - 1));
   ctx.fill();
   ctx.strokeStyle = 'rgba(16,34,46,.45)';
   ctx.lineWidth = 1.8;
   ctx.stroke();
-  write(ctx, s, x, y + 1, 15.5, fg, 'center');
+  write(ctx, s, x, y + 1, size, fg, 'center');
+  return { w, h };
 }
 
 function tint(hex, factor) {
