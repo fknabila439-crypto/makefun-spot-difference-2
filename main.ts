@@ -4,8 +4,8 @@
 // 12 costed tide tools, 36 wreck relics, 24 medals, escalating wrong-tap
 // flood costs (+18s/+32s/+52s) printed before you click, and a forecast
 // strip that prices every decision in numbers.
-// Authored for best-spot-the-difference-game-20261215-0400; source split by
-// system: tideConfig, harborForge, renderDiorama, seededRandom. The game is
+// Re-authored for best-spot-the-difference-game-20261216-0400; source split
+// by system: tuning, scene, painter, hud, rng, main. The game is
 // game/ (plain static ES modules, no network); this program copies game/ +
 // screenshots/ to /output and writes dossier.json with the vendored library.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
